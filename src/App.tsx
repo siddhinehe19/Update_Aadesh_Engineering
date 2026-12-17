@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import './App.css'
 
 const company = {
@@ -20,103 +20,163 @@ type Product = {
   detail: string
 }
 
-type Page = 'home' | 'export'
-
 const products: Product[] = [
   {
-    name: 'Chain Tensioner Nuts',
-    category: 'Automotive',
-    image: 'image34.jpeg',
-    description: 'Precision-machined components for automotive chain tensioner assemblies.',
-    detail: 'Manufactured to customer drawings or samples. Material, dimensions, tolerances and quantities are confirmed for each enquiry.',
+    name: 'Splined Shaft',
+    category: 'Shafts & Pins',
+    image: 'splined-shaft.jpg',
+    description: 'Splined head with a stepped turned shaft.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Oil Pump Shafts',
-    category: 'Automotive',
-    image: 'image31.jpeg',
-    description: 'Turned components for oil pump and powertrain applications.',
-    detail: 'Made to order against your part requirements. Share a drawing or sample to discuss material, finish and inspection needs.',
+    name: 'Precision Pin',
+    category: 'Shafts & Pins',
+    image: 'precision-pin.jpg',
+    description: 'Straight pin with a small turned shoulder.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Precision Gears',
-    category: 'Automotive',
-    image: 'image29.jpeg',
-    description: 'Machined gears produced to customer-supplied specifications.',
-    detail: 'Discuss tooth form, material and dimensions with the team. Final specifications are confirmed before order acceptance.',
+    name: 'Flanged Sleeve',
+    category: 'Bushes & Spacers',
+    image: 'flanged-sleeve.jpg',
+    description: 'Bored sleeve with a stepped outer profile.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Decomp Rollers',
-    category: 'Automotive',
-    image: 'image35.jpeg',
-    description: 'Compact turned parts for decompression and engine mechanisms.',
-    detail: 'Send your component drawing or a reference sample so the team can review the application and production requirements.',
+    name: 'Stepped Shaft',
+    category: 'Shafts & Pins',
+    image: 'stepped-shaft.jpg',
+    description: 'Turned shaft with multiple diameters.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Metallic Spacers',
-    category: 'Precision parts',
-    image: 'image24.jpeg',
-    description: 'Accurately machined spacers for repeatable assembly fit.',
-    detail: 'Available to customer specifications. Please provide the required dimensions, material and order quantity for a quotation.',
+    name: 'Threaded Bush',
+    category: 'Bushes & Spacers',
+    image: 'threaded-bush.jpg',
+    description: 'Flanged cylindrical part with external threads.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Mounting Pins',
-    category: 'Precision parts',
-    image: 'image23.jpeg',
-    description: 'Machined mounting pins for automotive component assemblies.',
-    detail: 'Produced to order from a drawing or physical sample. Required tolerances and inspection criteria can be shared during enquiry.',
+    name: 'Machined Pulley',
+    category: 'Machined Parts',
+    image: 'machined-pulley.jpg',
+    description: 'Machined disc with a multi-hole face.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Metallic Sleeves',
-    category: 'Precision parts',
-    image: 'image26.jpeg',
-    description: 'Close-tolerance sleeves made for fit and function.',
-    detail: 'Share your part drawing, material preference and quantity to discuss a made-to-order requirement.',
+    name: 'Shoulder Spacer',
+    category: 'Bushes & Spacers',
+    image: 'shoulder-spacer.jpg',
+    description: 'Flanged spacer with a concentric bore.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Adapter Tubes',
-    category: 'Precision parts',
-    image: 'image25.jpeg',
-    description: 'Custom-machined tube components for specific applications.',
-    detail: 'Dimensions and specifications are indicative until reviewed and confirmed by Aadesh Engineering at the time of order.',
+    name: 'Turned Sleeve',
+    category: 'Bushes & Spacers',
+    image: 'turned-sleeve.jpg',
+    description: 'Short sleeve with a machined internal bore.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
+  },
+  {
+    name: 'Bored Block',
+    category: 'Machined Parts',
+    image: 'bored-block.jpg',
+    description: 'Compact block with a through bore.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
+  },
+  {
+    name: 'Turned Spacer',
+    category: 'Bushes & Spacers',
+    image: 'turned-spacer.jpg',
+    description: 'Short cylindrical spacer.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
+  },
+  {
+    name: 'Short Pin',
+    category: 'Shafts & Pins',
+    image: 'short-pin.jpg',
+    description: 'Compact cylindrical pin with a stepped end.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
+  },
+  {
+    name: 'Turned Bush',
+    category: 'Bushes & Spacers',
+    image: 'turned-bush.jpg',
+    description: 'Short cylindrical bush for a fitted assembly.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
+  },
+  {
+    name: 'Long Stepped Shaft',
+    category: 'Shafts & Pins',
+    image: 'long-stepped-shaft.jpg',
+    description: 'Extended shaft with stepped diameters.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
+  },
+  {
+    name: 'Flanged Spindle',
+    category: 'Shafts & Pins',
+    image: 'flanged-spindle.jpg',
+    description: 'Slender spindle with a flanged end.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
+  },
+  {
+    name: 'Stepped Roller',
+    category: 'Machined Parts',
+    image: 'stepped-roller.jpg',
+    description: 'Roller profile with a wide center section.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
+  },
+  {
+    name: 'Flanged Shaft',
+    category: 'Shafts & Pins',
+    image: 'flanged-pin.jpg',
+    description: 'Turned shaft with a flanged, stepped profile.',
+    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
 ]
+const productsPerSlide = 3
+const productSlideCount = products.length
 
 const awards = [
   {
-    title: 'Advik Best Kaizen Award',
-    year: '2018-19',
-    subtitle: 'Supplier recognition',
-    image: '/images/company/award-advik-best-kaizen-2018-19.png',
+    id: 'disha-winner-2018',
+    title: 'DISHA Supplier Kaizen Competition',
+    year: '2018',
+    subtitle: 'Winner',
+    image: '/images/company/award-disha-kaizen-winner-2018.png',
+    imageClass: 'award-photo award-photo-trophy',
   },
   {
-    title: 'Advik Best Initiative in DISHA',
+    id: 'disha-trophy-runner-up-2018',
+    title: 'DISHA Supplier Kaizen Competition',
+    year: '2018',
+    subtitle: '1st Runner Up',
+    image: '/images/company/award-disha-kaizen-runner-up-2018.png',
+    imageClass: 'award-photo award-photo-trophy',
+  },
+  {
+    id: 'disha-certificate-runner-up-2018',
+    title: 'DISHA Supplier Kaizen Competition',
+    year: '2018',
+    subtitle: '1st Runner Up',
+    image: '/images/company/award-disha-kaizen-runner-up-certificate-2018.png',
+    imageClass: 'award-photo award-photo-certificate',
+  },
+  {
+    id: 'disha-best-initiative-2016',
+    title: 'Best Initiative in DISHA',
     year: '2016',
-    subtitle: 'Aadesh Engineering',
-    image: '/images/company/award-advik-disha-2016.png',
-  },
-  {
-    title: 'Advik Best Kaizen 1st runner up Award',
-    year: '2017-18',
-    subtitle: 'Continuous improvement',
-    image: '/images/company/award-advik-kaizen-runner-up-2017-18.png',
+    subtitle: 'Supplier recognition',
+    image: '/images/company/award-disha-best-initiative-certificate-2016.png',
+    imageClass: 'award-photo award-photo-certificate',
   },
 ]
 
 const inspectionFacilities = [
   { name: 'Digital Height Gauge', image: 'image38.jpeg' },
   { name: 'Surface Roughness Tester', image: 'image39.jpeg' },
-  { name: 'Profile Projector', image: 'image40.png' },
-  { name: 'Hardness Tester', image: 'image41.jpeg' },
-]
-
-const machineTypes = [
-  'CNC',
-  'Milling',
-  'Traub',
-  'Centreless grinding',
-  'Cylindrical grinding',
-  'Bench grinding',
-  'Drilling / tapping',
+  { name: 'Hardness Tester', image: 'image40.png' },
+  { name: 'Profile Projector', image: 'image41.jpeg' },
 ]
 
 const machines = [
@@ -131,48 +191,151 @@ const customerLogos = [
   { name: 'OKAY INDUSTRIES', image: 'image19.png' },
   { name: 'GKR', image: 'image17.png' },
   { name: 'ADVIK HI-TECH PVT. LTD.', image: 'image20.png' },
-  { name: 'POONA FORGE PVT. LTD.', image: 'image21.png' },
-  { name: 'LAMBIKA', image: 'image18.jpeg' },
+  { name: 'POONA FORGE PVT. LTD.', image: 'image18.jpeg' },
+  { name: 'LAMBIKA', image: 'image21.png' },
   { name: 'HONEYWELL', image: 'image16.png' },
   { name: 'STEHENBERG TECHNOLOGIES PVT. LTD.', image: 'partner-stehenberg.png' },
   { name: 'MATCH-WELL DIECASTERS', image: 'image22.png' },
 ]
 
-const plantStats = [
-  { value: '9200', suffix: 'sq. ft.', label: 'Plant area' },
-  { value: '103', label: 'Employees' },
-]
-
-const exportHighlights = [
-  {
-    title: 'Drawing-led manufacturing',
-    text: 'We work from customer drawings, sample parts and technical specifications to manufacture precise components for defined performance requirements.',
-  },
-  {
-    title: 'Quality and documentation',
-    text: 'Our ISO 9001:2015-aligned system supports consistent process control, inspection routines and reliable supply chain communication.',
-  },
-  {
-    title: 'TPM and continuous improvement',
-    text: 'Aadesh Engineering is committed to TPM culture, zero breakdown thinking and steady improvements in process efficiency and quality.',
-  },
-]
-
-const exportProcess = [
-  'Technical requirement review',
-  'Drawing, sample and material confirmation',
-  'Feasibility and production planning',
-  'Quality check and dispatch',
-]
-
 const orderSteps = [
   { title: 'Share your drawing', description: 'Send a technical drawing, sample part or clear reference to get started.' },
-  { title: 'Tell us the details', description: 'Include material, quantity, tolerances and your required delivery timeframe.' },
-  { title: 'Review the proposal', description: 'We’ll discuss feasibility, confirm specifications and share a quotation.' },
-  { title: 'Move to production', description: 'Once the requirements are agreed, we plan the order and start production.' },
+  { title: 'Tell us the details', description: 'Include the material, quantity, tolerances and delivery date.' },
+  { title: 'Review the proposal', description: 'We confirm the requirements and share a quotation.' },
+  { title: 'Move to production', description: 'After approval, we plan the order and start work.' },
 ]
 
 const imagePath = (image: string) => `/images/company/${image}`
+const productImagePath = (image: string) => `/images/products/${image}`
+
+type CustomerLocation = {
+  name: string
+  latitude: number
+  longitude: number
+  offsetX: number
+  offsetY: number
+}
+
+const customerLocations: CustomerLocation[] = [
+  { name: 'GKR', latitude: 18.75, longitude: 73.95, offsetX: -34, offsetY: -34 },
+  { name: 'ADVIK HI-TECH', latitude: 18.76, longitude: 73.86, offsetX: 0, offsetY: -50 },
+  { name: 'POONA FORGE', latitude: 18.62, longitude: 73.85, offsetX: 38, offsetY: -25 },
+  { name: 'HONEYWELL', latitude: 18.50, longitude: 73.93, offsetX: 43, offsetY: 18 },
+  { name: 'STEHENBERG TECHNOLOGIES', latitude: 18.45, longitude: 73.83, offsetX: -20, offsetY: 40 },
+  { name: 'OKAY INDUSTRIES', latitude: 19.12, longitude: 72.87, offsetX: -45, offsetY: -38 },
+  { name: 'MATCH-WELL DIECASTERS', latitude: 19.12, longitude: 73.03, offsetX: 38, offsetY: 38 },
+  { name: 'LAMBIKA', latitude: 19.9975, longitude: 73.7898, offsetX: -50, offsetY: -48 },
+  { name: 'LUMAX', latitude: 28.61, longitude: 77.09, offsetX: 0, offsetY: 0 },
+]
+
+function getCustomerMapPoint(longitude: number, latitude: number) {
+  return { x: 30 + (longitude - 67.5) * 22, y: 15 + (37.5 - latitude) * 20 }
+}
+
+function CustomerFootprintMap() {
+  const origin = getCustomerMapPoint(73.77, 18.69)
+
+  function getMarkerPoint(location: CustomerLocation) {
+    const point = getCustomerMapPoint(location.longitude, location.latitude)
+    return { x: point.x + location.offsetX, y: point.y + location.offsetY }
+  }
+
+  return (
+    <div className="customer-map-canvas">
+      <svg
+        viewBox="0 0 760 700"
+        role="img"
+        aria-label="India map with one route for each customer headquarters and Aadesh Engineering in Pune"
+      >
+        <image
+          href="/images/maps/india-states.svg"
+          x="0"
+          y="0"
+          width="760"
+          height="700"
+          preserveAspectRatio="xMidYMid meet"
+        />
+        <g className="customer-map-routes" aria-hidden="true">
+          {customerLocations.map((location, index) => {
+            const destination = getMarkerPoint(location)
+            const controlX = (origin.x + destination.x) / 2
+            const controlY = Math.min(origin.y, destination.y) - Math.max(22, Math.abs(origin.x - destination.x) * 0.2)
+            return (
+              <path
+                key={location.name}
+                d={`M ${origin.x} ${origin.y} Q ${controlX} ${controlY} ${destination.x} ${destination.y}`}
+                style={{ animationDelay: `${index * 0.2}s` }}
+              />
+            )
+          })}
+        </g>
+        <g className="customer-map-leaders" aria-hidden="true">
+          {customerLocations.map((location) => {
+            const actual = getCustomerMapPoint(location.longitude, location.latitude)
+            const marker = getMarkerPoint(location)
+            if (actual.x === marker.x && actual.y === marker.y) return null
+            return <path key={location.name} d={`M ${actual.x} ${actual.y} L ${marker.x} ${marker.y}`} />
+          })}
+        </g>
+        <g className="customer-map-origin" transform={`translate(${origin.x} ${origin.y})`}>
+          <circle className="customer-map-origin-pulse" r="10" />
+          <circle className="customer-map-origin-dot" r="7" />
+        </g>
+        {customerLocations.map((location) => {
+          const point = getMarkerPoint(location)
+          return (
+            <g
+              key={location.name}
+              className="customer-map-marker"
+              transform={`translate(${point.x} ${point.y})`}
+            >
+              <circle className="customer-map-marker-dot" r="6" />
+            </g>
+          )
+        })}
+      </svg>
+    </div>
+  )
+}
+
+function AnimatedNumber({ value }: { value: number }) {
+  const [count, setCount] = useState(0)
+  const numberRef = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    const element = numberRef.current
+    if (!element) return
+    let frame = 0
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      frame = requestAnimationFrame(() => setCount(value))
+      return () => cancelAnimationFrame(frame)
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      const start = performance.now()
+      const duration = 1400
+
+      function update(now: number) {
+        const progress = Math.min((now - start) / duration, 1)
+        const easedProgress = 1 - (1 - progress) ** 3
+        setCount(Math.round(value * easedProgress))
+        if (progress < 1) frame = requestAnimationFrame(update)
+      }
+
+      frame = requestAnimationFrame(update)
+    }, { threshold: 0.3 })
+
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [value])
+
+  return <span ref={numberRef}>{count.toLocaleString('en-IN')}</span>
+}
 
 function ArrowUpRight({ size = 16 }: { size?: number }) {
   return (
@@ -187,6 +350,26 @@ function ArrowRight({ size = 16 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
       <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  )
+}
+
+function SectionTitleBanner({
+  eyebrow,
+  title,
+  description,
+  tone = 'light',
+}: {
+  eyebrow: string
+  title: string
+  description: string
+  tone?: 'light' | 'dark'
+}) {
+  return (
+    <div className={`section-title-banner section-title-banner-${tone}`}>
+      <div className={`eyebrow${tone === 'dark' ? ' light-eyebrow' : ''}`}><span className="eyebrow-line" /> {eyebrow}</div>
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
   )
 }
 
@@ -295,7 +478,7 @@ function ProductImage({ product, className = '' }: { product: Product; className
   return (
     <img
       className={className}
-      src={imagePath(product.image)}
+      src={productImagePath(product.image)}
       alt={`${product.name}, machined component by Aadesh Engineering`}
       loading="lazy"
     />
@@ -305,8 +488,6 @@ function ProductImage({ product, className = '' }: { product: Product; className
 function HomePage({
   menuOpen,
   setMenuOpen,
-  activeCategory,
-  setActiveCategory,
   selectedProduct,
   setSelectedProduct,
   formProduct,
@@ -317,8 +498,6 @@ function HomePage({
 }: {
   menuOpen: boolean
   setMenuOpen: React.Dispatch<React.SetStateAction<boolean>>
-  activeCategory: string
-  setActiveCategory: React.Dispatch<React.SetStateAction<string>>
   selectedProduct: Product | null
   setSelectedProduct: React.Dispatch<React.SetStateAction<Product | null>>
   formProduct: string
@@ -327,17 +506,72 @@ function HomePage({
   setSubmitted: React.Dispatch<React.SetStateAction<boolean>>
   setShowEnquiry: React.Dispatch<React.SetStateAction<boolean>>
 }) {
-  const visibleProducts = useMemo(
-    () => activeCategory === 'All parts'
-      ? products
-      : products.filter((product) => product.category === activeCategory),
-    [activeCategory],
-  )
+  const [productSlide, setProductSlide] = useState(0)
+  const [isProductCarouselHovered, setIsProductCarouselHovered] = useState(false)
+  const [isProductCarouselFocused, setIsProductCarouselFocused] = useState(false)
+  const [productSlideDirection, setProductSlideDirection] = useState<'forward' | 'backward'>('forward')
+  const [showCertificate, setShowCertificate] = useState(false)
+  const productTouchStart = useRef<{ x: number; y: number } | null>(null)
+  const suppressProductClickUntil = useRef(0)
+  const isProductCarouselPaused = isProductCarouselHovered || isProductCarouselFocused
+  const slideProducts = Array.from({ length: productsPerSlide }, (_, index) => (
+    products[(productSlide + index) % products.length]
+  ))
+
+  function changeProductSlide(direction: -1 | 1) {
+    setProductSlideDirection(direction === 1 ? 'forward' : 'backward')
+    setProductSlide((current) => (
+      (current + direction + productSlideCount) % productSlideCount
+    ))
+  }
+
+  function startProductSwipe(event: React.TouchEvent<HTMLDivElement>) {
+    const touch = event.touches.item(0)
+    if (touch) productTouchStart.current = { x: touch.clientX, y: touch.clientY }
+  }
+
+  function finishProductSwipe(event: React.TouchEvent<HTMLDivElement>) {
+    const start = productTouchStart.current
+    const touch = event.changedTouches.item(0)
+    productTouchStart.current = null
+    if (!start || !touch) return
+
+    const deltaX = touch.clientX - start.x
+    const deltaY = touch.clientY - start.y
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return
+
+    suppressProductClickUntil.current = Date.now() + 500
+    changeProductSlide(deltaX < 0 ? 1 : -1)
+  }
+
+  function suppressClickAfterProductSwipe(event: React.MouseEvent<HTMLDivElement>) {
+    if (
+      Date.now() < suppressProductClickUntil.current
+      && event.target instanceof Element
+      && event.target.closest('.product-card')
+    ) {
+      event.preventDefault()
+      event.stopPropagation()
+      suppressProductClickUntil.current = 0
+    }
+  }
 
   useEffect(() => {
-    if (!selectedProduct) return
+    if (isProductCarouselPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => {
+      setProductSlideDirection('forward')
+      setProductSlide((current) => (current + 1) % productSlideCount)
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [isProductCarouselPaused])
+
+  useEffect(() => {
+    if (!selectedProduct && !showCertificate) return
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedProduct(null)
+      if (event.key === 'Escape') {
+        setSelectedProduct(null)
+        setShowCertificate(false)
+      }
     }
     document.addEventListener('keydown', closeOnEscape)
     document.body.classList.add('modal-open')
@@ -345,7 +579,7 @@ function HomePage({
       document.removeEventListener('keydown', closeOnEscape)
       document.body.classList.remove('modal-open')
     }
-  }, [selectedProduct, setSelectedProduct])
+  }, [selectedProduct, setSelectedProduct, showCertificate])
 
   function startEnquiry(productName = '') {
     setFormProduct(productName)
@@ -417,9 +651,7 @@ function HomePage({
           <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
             <a href="#about" onClick={closeMenu}>About</a>
             <a href="#capabilities" onClick={closeMenu}>Capabilities</a>
-            <a href="#machines" onClick={closeMenu}>Machines</a>
             <a href="#components" onClick={closeMenu}>Components</a>
-            <a href="#/export" onClick={closeMenu}>Global Supply</a>
             <a href="#quality" onClick={closeMenu}>Quality</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>Talk to our team <ArrowUpRight size={14} /></a>
@@ -431,32 +663,23 @@ function HomePage({
         <section className="hero" id="home">
           <div className="hero-grain" aria-hidden="true" />
           <div className="hero-image-wrap" aria-hidden="true">
-            <img src={imagePath('image7.jpeg')} alt="" fetchPriority="high" />
+            <video
+              src="/videos/hero.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
           </div>
           <div className="container hero-content">
-            <div className="eyebrow light-eyebrow"><span className="eyebrow-line" /> ENGINEERED FOR PRECISION</div>
-            <h1>Precision parts.<br /><em>Made to move.</em></h1>
-            <p className="hero-intro">A dependable manufacturing partner for precision-machined automotive components — serving Indian and global supply chains with consistent quality, reliable delivery and customer-first execution.</p>
+            <div className="eyebrow light-eyebrow"><span className="eyebrow-line" /> ISO 9001:2015 CERTIFIED · PUNE</div>
+            <h1>Precision-Machined<br /><em>Auto Components</em></h1>
+            <p className="hero-intro">Shafts, gears and other automotive parts, made to order in Pune.</p>
             <div className="hero-actions">
               <a className="button button-accent" href="#components">Explore components <ArrowRight /></a>
               <a className="text-link light-link" href="#about">Get to know us <ArrowUpRight /></a>
             </div>
-            <div className="hero-badges" aria-label="Aadesh Engineering operating strengths">
-              <span>Global ready</span>
-              <span>ISO 9001:2015</span>
-              <span>OEM focused</span>
-            </div>
-            <div className="hero-showcase" aria-label="Company performance indicators">
-              <div className="showcase-card showcase-card-main">
-                <span>Global supply</span>
-                <strong>Precision machining for OEM and Tier-1 supply chains.</strong>
-              </div>
-              <div className="showcase-card showcase-card-small">
-                <span>Quality</span>
-                <strong>ISO 9001:2015</strong>
-              </div>
-            </div>
-            <div className="hero-note"><span className="hero-note-mark">A.</span><span>Precision in every<br />part we make.</span></div>
           </div>
           <div className="hero-bottom container">
             <span>PRECISION MACHINING · TALAWADE, PUNE</span>
@@ -466,189 +689,51 @@ function HomePage({
 
         <section className="trust-strip" aria-label="Company highlights">
           <div className="container trust-grid">
-            <div className="trust-intro">Built on experience.<br /><strong>Focused on what’s next.</strong></div>
-            <div className="trust-stat"><strong>2007</strong><span>Established</span></div>
-            <div className="trust-stat"><strong>9200</strong><span>Sq. Ft. facility</span></div>
-            <div className="trust-stat"><strong>103</strong><span>Employees</span></div>
-            <div className="trust-cert"><span className="cert-seal">ISO<br /><b>9001</b></span><span>Quality management<br /><strong>ISO 9001:2015</strong></span></div>
+            <div className="trust-intro">
+              <span>Aadesh Engineering</span>
+              <strong>Precision at a glance</strong>
+            </div>
+            <div className="trust-stat"><strong><AnimatedNumber value={2007} /></strong><span>Established</span></div>
+            <div className="trust-stat"><strong><AnimatedNumber value={9200} /></strong><span>Sq. Ft. facility</span></div>
+            <div className="trust-stat"><strong><AnimatedNumber value={103} /></strong><span>Employees</span></div>
+            <div className="trust-stat trust-stat-cert"><strong>ISO 9001</strong><span>Certified · 2015</span></div>
           </div>
         </section>
 
         <section className="section about-section" id="about">
+          <div className="container">
+            <SectionTitleBanner
+              eyebrow="ABOUT AADESH"
+              title="Who we are"
+              description="A trusted precision-machining partner for the automotive sector since 2007."
+            />
+          </div>
           <div className="container about-grid">
             <div className="about-media">
               <div className="about-photo-frame">
                 <img src={imagePath('image1.jpeg')} alt="Aadesh Engineering's machining facility in Talawade, Pune" loading="lazy" />
-                <span className="photo-index">01 / OUR FACILITY</span>
               </div>
               <div className="experience-stamp"><strong>2007</strong><span>ESTABLISHED<br />TALAWADE, PUNE</span></div>
-              <span className="about-caption">MADE WITH INTENT. BUILT TO PERFORM.</span>
             </div>
             <div className="about-copy">
-              <div className="eyebrow"><span className="eyebrow-line" /> ABOUT AADESH</div>
-              <h2>Small components.<br /><em>Big responsibility.</em></h2>
-              <p className="lead">Since 2007, we’ve been machining the precision components that help automotive systems work reliably.</p>
-              <p>Based in Talawade, Pune, Aadesh Engineering makes automotive parts to customer drawings and samples. Our team brings together practical machining experience, a broad shop floor and a commitment to consistent quality.</p>
+              <p>
+                Aadesh Engineering makes small, precise metal parts for cars and bikes. We have done this since 2007 from our plant in Talawade, Pune. We have been the trusted manufacturing partner for the automotive sector, engineering high-tolerance critical parts—such as chain tensioner nuts, oil pump shafts, gears, decomp rollers, and spacers—that keep the world moving reliably.
+              </p>
               <a className="text-link" href="#capabilities">Discover our capabilities <ArrowRight /></a>
-              <div className="about-values">
-                <div><span>01</span><strong>Customer-led</strong><small>Built around your part requirements</small></div>
-                <div><span>02</span><strong>Made to order</strong><small>Produced to agreed specifications</small></div>
-                <div><span>03</span><strong>Quality-minded</strong><small>Inspection through the process</small></div>
-              </div>
             </div>
           </div>
         </section>
 
         <section className="capabilities-section" id="capabilities">
           <div className="container">
-            <div className="section-heading capabilities-heading">
-              <div>
-                <div className="eyebrow light-eyebrow"><span className="eyebrow-line" /> BUILT TO MAKE</div>
-                <h2>Capability with<br /><em>room to deliver.</em></h2>
-              </div>
-              <p>Versatile machining resources and hands-on experience come together to support automotive component requirements, from individual parts to production runs.</p>
-            </div>
-            <div className="capability-grid">
-              <article className="capability-card feature-capability">
-                <div className="cap-number">01</div>
-                <div className="cap-icon cap-icon-cnc" aria-hidden="true"><span /><i /><b /></div>
-                <div><h3>Turning &amp; machining</h3><p>CNC turning, Traub, milling, drilling and tapping for a broad range of machined components.</p></div>
-                <span className="cap-detail">CNC · TRAUB</span>
-              </article>
-              <article className="capability-card">
-                <div className="cap-number">02</div>
-                <div className="cap-icon cap-icon-grind" aria-hidden="true"><span /><i /></div>
-                <div><h3>Grinding operations</h3><p>Centreless, cylindrical and bench grinding capabilities support finishing requirements.</p></div>
-                <span className="cap-detail">FINISHING OPERATIONS</span>
-              </article>
-              <article className="capability-card">
-                <div className="cap-number">03</div>
-                <div className="cap-icon cap-icon-inspect" aria-hidden="true"><span /><i /><b /></div>
-                <div><h3>Inspection facilities</h3><p>Inspection tools include a profile projector, hardness tester, digital height gauge and surface roughness tester.</p></div>
-                <span className="cap-detail">INSPECT · VERIFY · DELIVER</span>
-              </article>
-            </div>
-            <p className="data-note">*Machine and team figures from the company profile. Equipment details are subject to confirmation.</p>
-          </div>
-        </section>
-
-        <section className="customers-section">
-          <div className="container">
-            <div className="section-heading customers-heading">
-              <div>
-                <div className="eyebrow"><span className="eyebrow-line" /> OUR PARTNERS</div>
-                <h2>Trusted by<br /><em>serious manufacturing partners.</em></h2>
-              </div>
-              <p>Our work is shaped by repeat customer requirements, long-term supplier relationships and a continuous focus on quality and delivery.</p>
-            </div>
-            <div className="customer-logo-header">OUR VALUED<br />CUSTOMERS</div>
-            <div className="customer-logo-wall" aria-label="Customer trust and brand partners">
-              {customerLogos.map((logo) => (
-                <div key={logo.name} className="customer-logo">
-                  <img
-                    src={imagePath(logo.image)}
-                    alt={`${logo.name} logo`}
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="quality-section" id="quality">
-          <div className="container quality-grid">
-            <div className="quality-copy">
-              <div className="eyebrow light-eyebrow"><span className="eyebrow-line" /> QUALITY, BY DESIGN</div>
-              <h2>Precision isn’t<br /><em>an afterthought.</em></h2>
-              <p>Quality is part of how we work. Aadesh Engineering is ISO 9001:2015 certified and has inspection facilities to help verify machined components against agreed requirements.</p>
-              <a className="button button-outline" href="#contact">Discuss your requirements <ArrowRight /></a>
-              <a className="quality-certificate" href="/documents/iso-9001-certificate.pdf" target="_blank" rel="noreferrer">View ISO 9001:2015 certificate <ArrowUpRight size={14} /></a>
-            </div>
-            <div className="quality-visual">
-              <div className="quality-facility-grid">
-                {inspectionFacilities.map((facility, index) => (
-                  <figure className="quality-facility" key={facility.name}>
-                    <div className="quality-facility-photo">
-                      <img src={imagePath(facility.image)} alt={facility.name} loading="lazy" />
-                    </div>
-                    <figcaption>
-                      <span>{String(index + 1).padStart(2, '0')}</span>
-                      <strong>{facility.name}</strong>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-              <div className="quality-badge"><span>QUALITY<br />MANAGEMENT</span><strong>ISO</strong><b>9001:2015</b><i>REGISTERED</i></div>
-              <div className="quality-label"><span>4 IN-HOUSE TOOLS</span><strong>INSPECTION FACILITIES</strong></div>
-              <div className="quality-line" aria-hidden="true" />
-            </div>
-          </div>
-        </section>
-
-        <section className="section products-section" id="components">
-          <div className="container">
-            <div className="section-heading products-heading">
-              <div>
-                <div className="eyebrow"><span className="eyebrow-line" /> OUR COMPONENT RANGE</div>
-                <h2>Parts made for<br /><em>purpose.</em></h2>
-              </div>
-              <div className="products-intro">
-                <p>From engine components to custom precision parts, each requirement starts with your drawing, sample and specification.</p>
-                <span>Made to order · Quoted on enquiry</span>
-              </div>
-            </div>
-            <div className="product-controls">
-              <div className="filter-list" aria-label="Filter products">
-                {['All parts', 'Automotive', 'Precision parts'].map((category) => (
-                  <button
-                    type="button"
-                    key={category}
-                    className={activeCategory === category ? 'filter-chip active' : 'filter-chip'}
-                    aria-pressed={activeCategory === category}
-                    onClick={() => setActiveCategory(category)}
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
-              <span className="result-count">0{visibleProducts.length} COMPONENTS</span>
-            </div>
-            <div className="product-grid">
-              {visibleProducts.map((product, index) => (
-                <article className="product-card" key={product.name} style={{ '--card-index': index } as React.CSSProperties}>
-                  <button className="product-visual" type="button" onClick={() => setSelectedProduct(product)} aria-label={`View details for ${product.name}`}>
-                    <span className="product-code">AE / {String(index + 1).padStart(2, '0')}</span>
-                    <ProductImage product={product} />
-                    <span className="product-view">VIEW PART <ArrowUpRight size={13} /></span>
-                  </button>
-                  <div className="product-info">
-                    <div><span className="product-category">{product.category}</span><h3>{product.name}</h3></div>
-                    <button type="button" className="product-arrow" onClick={() => setSelectedProduct(product)} aria-label={`View ${product.name}`}><ArrowUpRight /></button>
-                  </div>
-                  <p>{product.description}</p>
-                  <a className="product-enquire" href={quickEnquiry(product.name)} target="_blank" rel="noreferrer">Enquire about this part <ArrowRight size={14} /></a>
-                </article>
-              ))}
-            </div>
-            <p className="disclaimer">Product photographs are representative of the company’s range. Dimensions, material, finish and other specifications are indicative and confirmed at the time of order.</p>
-          </div>
-        </section>
-
-        <section className="machines-section" id="machines">
-          <div className="container">
-            <div className="section-heading machines-heading">
-              <div>
-                <div className="eyebrow"><span className="eyebrow-line" /> OUR MACHINE SHOP</div>
-                <h2>Equipment behind<br /><em>every component.</em></h2>
-              </div>
-              <p>Machine types and featured equipment from the company profile. Specifications are shown where they are provided in the profile.</p>
-            </div>
-            <div className="machine-types" aria-label="Machine types listed in the company profile">
-              {machineTypes.map((type) => <span key={type}>{type}</span>)}
-            </div>
+            <SectionTitleBanner
+              eyebrow="MACHINES & CAPABILITIES"
+              title="Our Manufacturing Capabilities"
+              description="CNC, Traub, milling, grinding and inspection for automotive parts."
+              tone="dark"
+            />
             <div className="machine-grid">
-              {machines.map((machine, index) => (
+              {machines.map((machine) => (
                 <article className="machine-card" key={machine.name}>
                   <div className="machine-photo">
                     <img
@@ -657,7 +742,6 @@ function HomePage({
                       alt={`${machine.name} at Aadesh Engineering`}
                       loading="lazy"
                     />
-                    <span className="machine-index">{String(index + 1).padStart(2, '0')} / MACHINE SHOP</span>
                   </div>
                   <div className="machine-copy">
                     <h3>{machine.name}</h3>
@@ -669,29 +753,196 @@ function HomePage({
           </div>
         </section>
 
-        <section className="awards-section">
-          <div className="container awards-wrap">
-            <div className="awards-copy">
-              <div className="eyebrow light-eyebrow"><span className="eyebrow-line" /> ACHIEVEMENTS</div>
-              <h2>Recognition for<br /><em>continuous improvement.</em></h2>
+        <section className="customers-section">
+          <div className="container">
+            <SectionTitleBanner
+              eyebrow="OUR PARTNERS"
+              title="Our Customers"
+              description="One route per company, from Pune to its headquarters."
+            />
+            <div className="customer-map-panel">
+              <div className="customer-map-heading">
+                <div>
+                  <span className="customer-map-eyebrow">CUSTOMER HEADQUARTERS</span>
+                  <strong>India</strong>
+                </div>
+              </div>
+              <div className="customer-map-layout">
+                <div className="customer-map-visual">
+                  <CustomerFootprintMap />
+                  <div className="customer-map-key">
+                    <span><i className="customer-map-key-origin" /> Aadesh Engineering</span>
+                    <span><i className="customer-map-key-customer" /> Customer headquarters</span>
+                  </div>
+                </div>
+              </div>
             </div>
+            <div className="customer-logo-wall" aria-label="Customer trust and brand partners">
+              <div className="customer-logo-track">
+                <div className="customer-logo-set">
+                  {customerLogos.map((logo) => (
+                    <div key={logo.name} className="customer-logo">
+                      <img src={imagePath(logo.image)} alt={`${logo.name} logo`} loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+                <div className="customer-logo-set" aria-hidden="true">
+                  {customerLogos.map((logo) => (
+                    <div key={`loop-${logo.name}`} className="customer-logo">
+                      <img src={imagePath(logo.image)} alt="" loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="quality-section" id="quality">
+          <div className="container">
+            <SectionTitleBanner
+              eyebrow="QUALITY"
+              title="Quality & ISO Certification"
+              description="ISO 9001:2015 certified. IATF 16949 certification is in process."
+              tone="dark"
+            />
+          </div>
+          <div className="container quality-grid">
+            <div className="quality-certificate-panel">
+              <div className="quality-certificate-heading">
+                <span>CERTIFIED QUALITY SYSTEM</span>
+                <strong>ISO 9001:2015</strong>
+              </div>
+              <div className="quality-certificate-preview">
+                <img
+                  src={imagePath('iso-certificate-preview.png')}
+                  alt="Aadesh Engineering ISO 9001:2015 certificate"
+                  loading="lazy"
+                />
+                <button
+                  className="quality-certificate-open"
+                  type="button"
+                  aria-label="Open the certificate in a larger view"
+                  onClick={() => setShowCertificate(true)}
+                />
+              </div>
+            </div>
+            <div className="quality-visual">
+              <div className="quality-tools-heading">
+                <h3>Inspection Equipment</h3>
+                <p>In-house tools for checking parts against customer drawings.</p>
+              </div>
+              <div className="quality-facility-grid">
+                {inspectionFacilities.map((facility) => (
+                  <figure className="quality-facility" key={facility.name}>
+                    <div className="quality-facility-photo">
+                      <img src={imagePath(facility.image)} alt={facility.name} loading="lazy" />
+                    </div>
+                    <figcaption>
+                      <strong>{facility.name}</strong>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section products-section" id="components">
+          <div
+            className="container products-carousel-layout"
+            onMouseEnter={() => setIsProductCarouselHovered(true)}
+            onMouseLeave={() => setIsProductCarouselHovered(false)}
+            onFocusCapture={() => setIsProductCarouselFocused(true)}
+            onBlurCapture={(event) => {
+              if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) {
+                setIsProductCarouselFocused(false)
+              }
+            }}
+          >
+            <div className="products-intro">
+              <div className="eyebrow"><span className="eyebrow-line" /> OUR PRODUCTS</div>
+              <h2>Machined Components</h2>
+              <p>Shafts, bushes and turned parts made to your drawing.</p>
+              <a className="text-link" href="#contact">Request a quote <ArrowRight /></a>
+            </div>
+            <div
+              className="product-carousel"
+              onTouchStart={startProductSwipe}
+              onTouchEnd={finishProductSwipe}
+              onTouchCancel={() => { productTouchStart.current = null }}
+              onClickCapture={suppressClickAfterProductSwipe}
+            >
+              <button
+                type="button"
+                className="product-slider-arrow is-previous"
+                onClick={() => changeProductSlide(-1)}
+                aria-label="Show previous products"
+              >
+                <ArrowRight size={17} />
+              </button>
+              <div className="product-slider-stage" role="region" aria-roledescription="carousel" aria-label="Machined component products" aria-live="off">
+                <div
+                  className={`product-slide slide-${productSlideDirection}`}
+                  key={productSlide}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`Slide ${productSlide + 1} of ${productSlideCount}`}
+                >
+                  {slideProducts.map((product) => (
+                    <article className="product-card" key={product.name}>
+                      <button className="product-visual" type="button" onClick={() => setSelectedProduct(product)} aria-label={`View details for ${product.name}`}>
+                        <ProductImage product={product} />
+                        <span className="product-view">VIEW PART <ArrowUpRight size={13} /></span>
+                      </button>
+                      <div className="product-info">
+                        <div><span className="product-category">{product.category}</span><h3>{product.name}</h3></div>
+                        <button type="button" className="product-arrow" onClick={() => setSelectedProduct(product)} aria-label={`View ${product.name}`}><ArrowUpRight /></button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="product-slider-arrow"
+                onClick={() => changeProductSlide(1)}
+                aria-label="Show next products"
+              >
+                <ArrowRight size={17} />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="awards-section">
+          <div className="container">
+            <SectionTitleBanner
+              eyebrow="ACHIEVEMENTS"
+              title="Awards & Recognition"
+              description="Recognized for quality and supplier improvement."
+              tone="dark"
+            />
             <div className="awards-grid">
               {awards.map((award) => (
                 <article
-                  key={award.title}
+                  key={award.id}
                   className="award-card award-card-with-photo"
                 >
                   {award.image ? (
                     <>
                       <img
-                        className="award-photo"
+                        className={award.imageClass}
                         src={award.image}
                         alt={`Aadesh Engineering's ${award.title}, award plaque and trophy`}
                         loading="lazy"
                       />
                       <div className="award-caption">
                         <h3>{award.title}</h3>
-                        <span>Year: {award.year}</span>
+                        <span className="award-caption-meta">
+                          <strong>{award.subtitle}</strong>
+                          <small>{award.year}</small>
+                        </span>
                       </div>
                     </>
                   ) : (
@@ -707,55 +958,13 @@ function HomePage({
           </div>
         </section>
 
-        <section className="global-section" id="global">
-          <div className="container global-wrap">
-            <div className="global-copy">
-              <div className="eyebrow"><span className="eyebrow-line" /> PLANT OVERVIEW</div>
-              <h2>Precision built for<br /><em>global supply chains.</em></h2>
-              <p>Aadesh Engineering is a Pune-based manufacturer of precise machining components supporting the automotive sector and broader precision engineering markets. Our focus is on reliable quality, repeatability and on-time supply.</p>
-            </div>
-            <div className="global-stats">
-              {plantStats.map((stat) => (
-                <div key={stat.label} className="stat-block">
-                  <strong>{stat.value}<span>{stat.suffix ?? ''}</span></strong>
-                  <small>{stat.label}</small>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="export-section" id="export">
-          <div className="container export-grid">
-            <div className="export-panel export-panel-main">
-              <div className="eyebrow"><span className="eyebrow-line" /> GLOBAL READY</div>
-              <h2>Built to support<br /><em>international demand.</em></h2>
-              <p>From the every-day precision of turned parts and machined assemblies to quality-driven production systems, Aadesh Engineering is structured to serve customers who value reliability, repeatability and responsiveness.</p>
-              <div className="export-points">
-                <span>Customer drawing based production</span>
-                <span>Consistent inspection and quality checks</span>
-                <span>Timely supply and responsive communication</span>
-              </div>
-            </div>
-            <div className="export-panel export-panel-cards">
-              {exportHighlights.map((item, index) => (
-                <article key={item.title} className="export-card">
-                  <span>0{index + 1}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="order-section" id="order">
           <div className="container">
             <div className="order-top">
               <div className="order-heading">
                 <div className="eyebrow"><span className="eyebrow-line" /> HOW WE WORK</div>
-                <h2>Your requirement.<br /><em>Our next job.</em></h2>
-                <p>Share your drawing or requirement and let’s turn it into a precision component.</p>
+                <h2>How to Order</h2>
+                <p>Four simple steps from drawing to production.</p>
               </div>
               <div className="order-visual" aria-label="Examples of precision-machined components">
                 <OrderComponentArtwork />
@@ -772,18 +981,23 @@ function HomePage({
             </div>
             <div className="order-footnote">
               <span className="order-footnote-label">GOOD TO KNOW</span>
-              <p>Every part is made to order. Price, specification and delivery timeline are confirmed by our team after reviewing your enquiry.</p>
+              <p>Every part is made to order. We confirm the price, specification and delivery date after checking your enquiry.</p>
               <a className="button button-accent order-enquire" href={quickEnquiry('Custom part')} target="_blank" rel="noreferrer"><WhatsAppMark /> ENQUIRE NOW <ArrowRight /></a>
             </div>
           </div>
         </section>
 
         <section className="contact-section" id="contact">
+          <div className="container">
+            <SectionTitleBanner
+              eyebrow="LET’S TALK PARTS"
+              title="Request a Quote"
+              description="Send your drawing, specifications and required quantity."
+              tone="dark"
+            />
+          </div>
           <div className="container contact-grid">
             <div className="contact-copy">
-              <div className="eyebrow light-eyebrow"><span className="eyebrow-line" /> LET’S TALK PARTS</div>
-              <h2>Have a part<br /><em>to make?</em></h2>
-              <p>Share what you’re working on. Our team is ready to discuss your machined component requirement.</p>
               <div className="contact-details">
                 <a href={`tel:${company.phoneLink}`}><span>CALL OUR TEAM</span><strong>{company.phone}</strong><ArrowUpRight /></a>
                 <a href={`mailto:${company.email}`}><span>EMAIL US</span><strong>{company.email}</strong><ArrowUpRight /></a>
@@ -800,7 +1014,7 @@ function HomePage({
               </div>
             </div>
             <div className="enquiry-panel">
-              <div className="form-heading"><span>01 / YOUR ENQUIRY</span><h3>Tell us about your part.</h3><p>We’ll open WhatsApp with your details ready to send. Nothing is stored on this website.</p></div>
+              <div className="form-heading"><span>01 / YOUR ENQUIRY</span><h3>Tell us about your part.</h3><p>We’ll prepare your details in WhatsApp. This website does not save them.</p></div>
               <form onSubmit={sendEnquiry}>
                 <label htmlFor="name">Your name</label>
                 <input id="name" name="name" type="text" autoComplete="name" placeholder="e.g. Rahul Sharma" required />
@@ -817,6 +1031,29 @@ function HomePage({
             </div>
           </div>
         </section>
+
+        <section className="director-section" aria-labelledby="director-name">
+          <div className="container">
+            <article className="director-card">
+              <div className="director-photo-frame">
+                <img
+                  src={imagePath('managing-director-mahesh-jondhale.png')}
+                  alt="Mr. Mahesh Jondhale, Managing Director (Marketing)"
+                  loading="lazy"
+                />
+              </div>
+              <div className="director-copy">
+                <div className="eyebrow"><span className="eyebrow-line" /> DIRECT CONTACT</div>
+                <h2 id="director-name">Mr. Mahesh Jondhale</h2>
+                <p className="director-role">Managing Director (Marketing)</p>
+                <p>Leads Aadesh Engineering, a Pune manufacturer of precision-machined auto components from the Talawade plant. Reach him directly for quotes and enquiries.</p>
+                <a className="button button-accent" href={`tel:${company.phoneLink}`}>
+                  Call {company.phoneLink.slice(3)} <ArrowUpRight size={15} />
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
@@ -828,19 +1065,19 @@ function HomePage({
             </a>
             <p>Precision-machined automotive components, made to your requirements.</p>
           </div>
-          <div className="footer-links"><span>EXPLORE</span><a href="#about">About us</a><a href="#capabilities">Capabilities</a><a href="#machines">Machines</a><a href="#components">Components</a><a href="#order">How to order</a></div>
+          <div className="footer-links"><span>EXPLORE</span><a href="#about">About us</a><a href="#capabilities">Machines &amp; capabilities</a><a href="#components">Components</a><a href="#order">How to order</a></div>
           <div className="footer-links"><span>GET IN TOUCH</span><a href={`tel:${company.phoneLink}`}>{company.phone}</a><a href={`mailto:${company.email}`}>{company.email}</a><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`} target="_blank" rel="noreferrer">Talawade, Pune <ArrowUpRight size={13} /></a></div>
           <a href="#/" className="back-top">BACK TO TOP <span>↑</span></a>
         </div>
         <div className="container footer-bottom">
           <span>© {currentYear} Aadesh Engineering. All rights reserved.</span>
-          <span>Product specifications are indicative and confirmed at the time of order.</span>
+          <span>Specifications are confirmed at the time of order.</span>
           <span>MADE WITH PRECISION <i>✳</i></span>
         </div>
         <div className="container privacy-row">
           <details className="privacy-notice" id="privacy">
             <summary>Privacy notice</summary>
-            <p>This static website does not store enquiry details or use analytics. Submitting the enquiry form opens WhatsApp with the details you entered; information you choose to send is handled by WhatsApp under its own terms. The embedded map is provided by Google Maps and may load third-party content. You can also contact us directly by phone or email.</p>
+            <p>This website does not save enquiry details or use analytics. The enquiry form opens WhatsApp. Google Maps may load third-party content. You can also call or email us directly.</p>
           </details>
         </div>
       </footer>
@@ -868,155 +1105,34 @@ function HomePage({
           </section>
         </div>
       )}
+
+      {showCertificate && (
+        <div className="modal-backdrop certificate-modal-backdrop" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setShowCertificate(false)
+        }}>
+          <section className="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="certificate-modal-title">
+            <div className="certificate-modal-header">
+              <h2 id="certificate-modal-title">ISO 9001:2015 Certificate</h2>
+              <button className="modal-close" type="button" onClick={() => setShowCertificate(false)} aria-label="Close certificate preview" autoFocus>×</button>
+            </div>
+            <img
+              className="certificate-modal-image"
+              src={imagePath('iso-certificate-preview.png')}
+              alt="Aadesh Engineering ISO 9001:2015 certificate"
+            />
+          </section>
+        </div>
+      )}
     </>
-  )
-}
-
-function ExportPage({ navigateHome }: { navigateHome: () => void }) {
-  function navigateToHomeSection(sectionId: string) {
-    navigateHome()
-    window.setTimeout(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
-    }, 50)
-  }
-
-  return (
-    <div className="global-supply-page">
-      <div className="topline">
-        <div className="container topline-inner">
-          <span><span className="status-dot" /> ISO 9001:2015 certified · Established 2007</span>
-          <a href={`mailto:${company.email}`}>{company.email}<ArrowUpRight size={13} /></a>
-        </div>
-      </div>
-      <header className="site-header global-supply-header">
-        <div className="container header-inner">
-          <a className="brand" href="#/" onClick={(event) => { event.preventDefault(); navigateHome() }} aria-label="Return to Aadesh Engineering home">
-            <span className="brand-mark"><img src={imagePath('image2.jpeg')} alt="Aadesh Engineering logo" /></span>
-            <span className="brand-copy"><strong>AADESH</strong><small>ENGINEERING</small></span>
-          </a>
-          <nav className="global-supply-nav" aria-label="Global supply navigation">
-            <a href="#/">Home</a>
-            <a href="#/export" aria-current="page">Global Supply</a>
-            <a href="#machines" onClick={(event) => { event.preventDefault(); navigateToHomeSection('machines') }}>Capabilities</a>
-            <a href="#contact" onClick={(event) => { event.preventDefault(); navigateToHomeSection('contact') }}>Contact</a>
-          </nav>
-          <a className="button button-accent global-supply-nav-cta" href="#contact" onClick={(event) => { event.preventDefault(); navigateToHomeSection('contact') }}>Discuss a requirement <ArrowRight /></a>
-        </div>
-      </header>
-
-      <main className="global-supply-main">
-        <section className="global-supply-hero">
-          <div className="container global-supply-hero-grid">
-            <div className="global-supply-hero-copy">
-              <div className="eyebrow"><span className="eyebrow-line" /> GLOBAL SUPPLY · PUNE, INDIA</div>
-              <h1>Precision components.<br /><em>Partnership built on trust.</em></h1>
-              <p>A Pune-based manufacturing partner for precision-machined automotive components. Share your drawing or sample and we’ll review the details with you before confirming a quotation.</p>
-              <div className="global-supply-actions">
-                <a className="button button-accent" href="#contact" onClick={(event) => { event.preventDefault(); navigateToHomeSection('contact') }}>Discuss your requirement <ArrowRight /></a>
-                <a className="global-supply-text-link" href="#/">Explore Aadesh Engineering <ArrowUpRight /></a>
-              </div>
-            </div>
-            <div className="global-supply-art">
-              <OrderComponentArtwork />
-              <span className="global-supply-art-label"><i /> DRAWING-LED · MADE TO ORDER</span>
-              <div className="global-supply-art-note"><span>MANUFACTURING BASE</span><strong>Talawade, Pune</strong></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="global-supply-stats container" aria-label="Aadesh Engineering at a glance">
-          <article><span>01 / FACILITY</span><strong>9,200 <small>sq. ft.</small></strong><p>Manufacturing area</p></article>
-          <article><span>02 / OUR TEAM</span><strong>103</strong><p>Employees</p></article>
-          <article><span>03 / QUALITY</span><strong>ISO <small>9001:2015</small></strong><p>Certified quality management system</p></article>
-          <article><span>04 / EXPERIENCE</span><strong>Since 2007</strong><p>Established in Pune, India</p></article>
-        </section>
-
-        <section className="global-supply-capabilities">
-          <div className="container global-supply-capabilities-grid">
-            <div className="global-supply-capabilities-copy">
-              <div className="eyebrow"><span className="eyebrow-line" /> A PRACTICAL MANUFACTURING PARTNER</div>
-              <h2>Clear requirements.<br /><em>Consistent execution.</em></h2>
-              <p>We make components to customer drawings and samples. Requirements are reviewed with attention to material, quantity, tolerances, inspection and delivery expectations.</p>
-              <a className="global-supply-inline-link" href="#contact" onClick={(event) => { event.preventDefault(); navigateToHomeSection('contact') }}>Talk through a part <ArrowRight /></a>
-            </div>
-            <div className="global-supply-feature-list">
-              {exportHighlights.map((item, index) => (
-                <article key={item.title}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <div><h3>{item.title}</h3><p>{item.text}</p></div>
-                  <ArrowUpRight size={17} />
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="global-supply-process">
-          <div className="container">
-            <div className="global-supply-process-heading">
-              <div>
-                <div className="eyebrow"><span className="eyebrow-line" /> A STRAIGHTFORWARD PROCESS</div>
-                <h2>From first drawing<br /><em>to finished order.</em></h2>
-              </div>
-              <p>We align on the part requirements and production details before moving into manufacturing.</p>
-            </div>
-            <div className="global-supply-process-grid">
-              {exportProcess.map((step, index) => (
-                <article key={step}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <h3>{step}</h3>
-                  <i aria-hidden="true"><ArrowRight size={15} /></i>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="global-supply-contact">
-          <div className="container global-supply-contact-panel">
-            <div className="global-supply-contact-copy">
-              <div className="eyebrow"><span className="eyebrow-line" /> START A CONVERSATION</div>
-              <h2>Have a component<br /><em>requirement?</em></h2>
-              <p>Send a drawing, sample details, material, quantity and target timing. Our team will review the information and get back to you.</p>
-            </div>
-            <div className="global-supply-contact-actions">
-              <a className="button button-accent" href={`mailto:${company.email}?subject=${encodeURIComponent('Precision component enquiry')}`}>Email our team <ArrowUpRight /></a>
-              <a className="global-supply-phone" href={`tel:${company.phoneLink}`}>{company.phone}</a>
-              <a className="global-supply-home-link" href="#/" onClick={(event) => { event.preventDefault(); navigateHome() }}>View company profile <ArrowRight /></a>
-            </div>
-          </div>
-        </section>
-      </main>
-      <footer className="global-supply-footer">
-        <div className="container"><span>© {currentYear} Aadesh Engineering · Talawade, Pune, India</span><a href="#/">Aadesh Engineering <ArrowUpRight size={13} /></a></div>
-      </footer>
-    </div>
   )
 }
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeCategory, setActiveCategory] = useState('All parts')
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [formProduct, setFormProduct] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [showEnquiry, setShowEnquiry] = useState(false)
-  const [page, setPage] = useState<Page>(() => {
-    if (typeof window === 'undefined') return 'home'
-    return window.location.hash === '#/export' ? 'export' : 'home'
-  })
-
-  useEffect(() => {
-    const syncPageFromHash = () => {
-      const nextPage = window.location.hash === '#/export' ? 'export' : 'home'
-      setPage(nextPage)
-    }
-
-    syncPageFromHash()
-    window.addEventListener('hashchange', syncPageFromHash)
-    return () => window.removeEventListener('hashchange', syncPageFromHash)
-  }, [])
-
   useEffect(() => {
     if (showEnquiry) {
       setTimeout(() => {
@@ -1025,21 +1141,10 @@ function App() {
     }
   }, [showEnquiry])
 
-  const navigateHome = () => {
-    window.location.hash = '#/'
-    setPage('home')
-  }
-
-  if (page === 'export') {
-    return <ExportPage navigateHome={navigateHome} />
-  }
-
   return (
     <HomePage
       menuOpen={menuOpen}
       setMenuOpen={setMenuOpen}
-      activeCategory={activeCategory}
-      setActiveCategory={setActiveCategory}
       selectedProduct={selectedProduct}
       setSelectedProduct={setSelectedProduct}
       formProduct={formProduct}

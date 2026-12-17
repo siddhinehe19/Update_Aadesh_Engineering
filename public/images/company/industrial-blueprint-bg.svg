@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <g id="gear" stroke="#849087" stroke-width="3" stroke-linejoin="round">
+      <circle r="154" />
+      <circle r="119" />
+      <circle r="82" />
+      <path d="M0-119v37m0 0 48 82m-48-82-48 82m48 0v82m0-82 71-41m-71 41-71-41" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(30)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(60)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(90)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(120)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(150)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(180)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(210)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(240)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(270)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(300)" />
+      <rect x="-13" y="-199" width="26" height="49" rx="3" transform="rotate(330)" />
+    </g>
+  </defs>
+  <g stroke="#98a39a" stroke-width="2" opacity=".24">
+    <path d="M0 126h322l116 67h160m-598 0h182l91 52v127l-91 52H0m0 170h208l83-48h93l80 46v112H0m1600-717h-205l-92 53h-130m427 129h-156l-91 53v96l91 53h156m0 173h-193l-83 48h-105l-81-47v-90m-428-430v104l89 52v118l-89 52v105m358-549v98l-69 40v93l69 40v95" />
+    <path d="m88 66 44 26-44 26-45-26 45-26Zm1253 67 52 30v60l-52 30-52-30v-60l52-30ZM320 706l60 35v69l-60 35-60-35v-69l60-35Zm950-593 67 39v78l-67 39-67-39v-78l67-39Z" />
+    <path d="M35 817h260m-230 20h180m1060-719h220m-170 20h120M650 70v64m20-44v44m-318 573h66m-42 20h42m809 66h95m-60 20h60" />
+    <circle cx="460" cy="468" r="7" />
+    <circle cx="1128" cy="682" r="9" />
+    <circle cx="1470" cy="394" r="6" />
+  </g>
+  <g stroke="#849087" opacity=".14">
+    <use href="#gear" transform="translate(900 395) scale(1.02)" />
+    <use href="#gear" transform="translate(228 580) scale(.7)" />
+    <use href="#gear" transform="translate(1342 710) scale(.45)" />
+    <use href="#gear" transform="translate(1280 135) scale(.34)" />
+  </g>
+  <g stroke="#98a39a" stroke-width="2" opacity=".18">
+    <path d="M550 310h108m-108 12h70M1020 628h106m-106 12h72M120 328h80m-80 12h48M1390 493h120m-120 12h80" />
+    <path d="m700 173 18-10 18 10v20l-18 10-18-10v-20Zm420 112 18-10 18 10v20l-18 10-18-10v-20Z" />
+  </g>
+</svg>
