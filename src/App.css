@@ -272,6 +272,15 @@
   align-items: center;
   gap: 26px;
   margin-top: 32px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-actions a {
+  position: relative;
+  z-index: 11;
+  pointer-events: auto;
+  touch-action: manipulation;
 }
 
 .hero-badges {

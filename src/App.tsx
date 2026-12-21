@@ -611,12 +611,8 @@ function HomePage({
   const navigateToSection = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault()
     setMenuOpen(false)
-    window.setTimeout(() => {
-      const target = document.getElementById(id)
-      if (!target) return
-      target.scrollIntoView({ behavior: 'auto', block: 'start' })
-      window.history.replaceState(null, '', `#${id}`)
-    }, 50)
+    const targetUrl = `${window.location.pathname}${window.location.search}#${id}`
+    window.location.assign(targetUrl)
   }
 
   return (
