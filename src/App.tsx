@@ -612,8 +612,14 @@ function HomePage({
     event.preventDefault()
     setMenuOpen(false)
     window.requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      window.history.replaceState(null, '', `#${id}`)
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById(id)
+        if (!target) return
+        const headerOffset = window.matchMedia('(max-width: 760px)').matches ? 67 : 78
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+        window.history.replaceState(null, '', `#${id}`)
+      })
     })
   }
 
