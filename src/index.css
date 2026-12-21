@@ -40,6 +40,16 @@ html {
   scroll-margin-top: 84px;
 }
 
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 67px;
+  }
+
+  [id] {
+    scroll-margin-top: 67px;
+  }
+}
+
 body {
   margin: 0;
 }
