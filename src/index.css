@@ -4,7 +4,7 @@
   font-family: 'Manrope', sans-serif;
   font-size: var(--type-body);
   color: #1d201c;
-  background: #f5f5f0;
+  background: #f3f4f1;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -12,13 +12,13 @@
   font-optical-sizing: auto;
   font-weight: 400;
   scroll-behavior: smooth;
-  --ink: #1d201c;
-  --paper: #f5f5f0;
-  --muted: #777c73;
-  --line: #dedfd7;
-  --green: #c7ee59;
-  --forest: #17231c;
-  --forest-deep: #111914;
+  --ink: #16191d;
+  --paper: #f3f4f1;
+  --muted: #5b656e;
+  --line: #b7bec2;
+  --green: #e8531c;
+  --forest: #1b2933;
+  --forest-deep: #16191d;
   --serif: 'Manrope', sans-serif;
   --type-page-title: clamp(42px, 4.8vw, 72px);
   --type-section-title: clamp(36px, 4vw, 54px);
@@ -34,6 +34,10 @@
 
 html {
   scroll-padding-top: 84px;
+}
+
+[id] {
+  scroll-margin-top: 84px;
 }
 
 body {
@@ -75,7 +79,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid #a1c53d;
+  outline: 2px solid #e8531c;
   outline-offset: 4px;
 }
 

@@ -22,115 +22,94 @@ type Product = {
 
 const products: Product[] = [
   {
-    name: 'Splined Shaft',
+    name: 'Gear Shaft',
     category: 'Shafts & Pins',
     image: 'splined-shaft.jpg',
-    description: 'Splined head with a stepped turned shaft.',
+    description: 'Machined shaft with gear teeth and stepped profiles.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Precision Pin',
+    name: 'Stepped Pin',
     category: 'Shafts & Pins',
     image: 'precision-pin.jpg',
-    description: 'Straight pin with a small turned shoulder.',
+    description: 'Precision turned pin with stepped shoulders.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Flanged Sleeve',
+    name: 'Flanged Bush',
     category: 'Bushes & Spacers',
     image: 'flanged-sleeve.jpg',
-    description: 'Bored sleeve with a stepped outer profile.',
+    description: 'Flanged cylindrical bush with an internal bore.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Stepped Shaft',
+    name: 'Stepped Component',
     category: 'Shafts & Pins',
     image: 'stepped-shaft.jpg',
-    description: 'Turned shaft with multiple diameters.',
+    description: 'Machined component with stepped cylindrical profiles.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Threaded Bush',
+    name: 'Flanged Threaded Part',
     category: 'Bushes & Spacers',
     image: 'threaded-bush.jpg',
-    description: 'Flanged cylindrical part with external threads.',
+    description: 'Flanged part with threaded sections.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Machined Pulley',
+    name: 'Multi-Hole Disc',
     category: 'Machined Parts',
     image: 'machined-pulley.jpg',
-    description: 'Machined disc with a multi-hole face.',
+    description: 'Circular machined disc with multiple openings.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Shoulder Spacer',
+    name: 'Cylindrical Bush',
     category: 'Bushes & Spacers',
     image: 'shoulder-spacer.jpg',
-    description: 'Flanged spacer with a concentric bore.',
+    description: 'Machined cylindrical bush with an internal recess.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Turned Sleeve',
-    category: 'Bushes & Spacers',
-    image: 'turned-sleeve.jpg',
-    description: 'Short sleeve with a machined internal bore.',
-    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
-  },
-  {
-    name: 'Bored Block',
-    category: 'Machined Parts',
-    image: 'bored-block.jpg',
-    description: 'Compact block with a through bore.',
-    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
-  },
-  {
-    name: 'Turned Spacer',
+    name: 'Tapered Sleeve',
     category: 'Bushes & Spacers',
     image: 'turned-spacer.jpg',
-    description: 'Short cylindrical spacer.',
+    description: 'Tapered machined sleeve.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Short Pin',
+    name: 'Shouldered Shaft',
     category: 'Shafts & Pins',
     image: 'short-pin.jpg',
-    description: 'Compact cylindrical pin with a stepped end.',
+    description: 'Shouldered shaft with threaded and stepped sections.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Turned Bush',
+    name: 'Recessed Sleeve',
     category: 'Bushes & Spacers',
     image: 'turned-bush.jpg',
-    description: 'Short cylindrical bush for a fitted assembly.',
+    description: 'Sleeve component with a stepped recessed bore.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Long Stepped Shaft',
+    name: 'Flanged Sleeved Shaft',
     category: 'Shafts & Pins',
     image: 'long-stepped-shaft.jpg',
-    description: 'Extended shaft with stepped diameters.',
+    description: 'Sleeved shaft with a flanged end and stepped profile.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Flanged Spindle',
+    name: 'Machined Spindle',
     category: 'Shafts & Pins',
     image: 'flanged-spindle.jpg',
-    description: 'Slender spindle with a flanged end.',
-    detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
-  },
-  {
-    name: 'Stepped Roller',
-    category: 'Machined Parts',
-    image: 'stepped-roller.jpg',
-    description: 'Roller profile with a wide center section.',
+    description: 'Machined spindle with broad and narrow cylindrical sections.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
     name: 'Flanged Shaft',
     category: 'Shafts & Pins',
     image: 'flanged-pin.jpg',
-    description: 'Turned shaft with a flanged, stepped profile.',
+    description: 'Flanged shaft with a stepped turned profile.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
 ]
@@ -168,6 +147,14 @@ const awards = [
     year: '2016',
     subtitle: 'Supplier recognition',
     image: '/images/company/award-disha-best-initiative-certificate-2016.png',
+    imageClass: 'award-photo award-photo-certificate',
+  },
+  {
+    id: 'advik-supplier-excellence-2018',
+    title: 'Supplier Excellence Recognition',
+    year: '2018',
+    subtitle: 'Advik Hitech',
+    image: '/images/company/supplier-excellence-recognition.png',
     imageClass: 'award-photo award-photo-certificate',
   },
 ]
@@ -621,6 +608,15 @@ function HomePage({
 
   const closeMenu = () => setMenuOpen(false)
 
+  const navigateToSection = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault()
+    setMenuOpen(false)
+    window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      window.history.replaceState(null, '', `#${id}`)
+    })
+  }
+
   return (
     <>
       <div className="topline">
@@ -649,12 +645,12 @@ function HomePage({
             <span /><span />
           </button>
           <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-            <a href="#about" onClick={closeMenu}>About</a>
-            <a href="#capabilities" onClick={closeMenu}>Capabilities</a>
-            <a href="#components" onClick={closeMenu}>Components</a>
-            <a href="#quality" onClick={closeMenu}>Quality</a>
-            <a href="#contact" onClick={closeMenu}>Contact</a>
-            <a className="nav-cta" href="#contact" onClick={closeMenu}>Talk to our team <ArrowUpRight size={14} /></a>
+            <a href="#about" onClick={(event) => navigateToSection(event, 'about')}>About</a>
+            <a href="#capabilities" onClick={(event) => navigateToSection(event, 'capabilities')}>Capabilities</a>
+            <a href="#components" onClick={(event) => navigateToSection(event, 'components')}>Components</a>
+            <a href="#quality" onClick={(event) => navigateToSection(event, 'quality')}>Quality</a>
+            <a href="#contact" onClick={(event) => navigateToSection(event, 'contact')}>Contact</a>
+            <a className="nav-cta" href="#contact" onClick={(event) => navigateToSection(event, 'contact')}>Talk to our team <ArrowUpRight size={14} /></a>
           </nav>
         </div>
       </header>
@@ -677,8 +673,8 @@ function HomePage({
             <h1>Precision-Machined<br /><em>Auto Components</em></h1>
             <p className="hero-intro">Shafts, gears and other automotive parts, made to order in Pune.</p>
             <div className="hero-actions">
-              <a className="button button-accent" href="#components">Explore components <ArrowRight /></a>
-              <a className="text-link light-link" href="#about">Get to know us <ArrowUpRight /></a>
+              <a className="button button-accent" href="#components" onClick={(event) => navigateToSection(event, 'components')}>Explore components <ArrowRight /></a>
+              <a className="text-link light-link" href="#about" onClick={(event) => navigateToSection(event, 'about')}>Get to know us <ArrowUpRight /></a>
             </div>
           </div>
           <div className="hero-bottom container">
@@ -753,101 +749,6 @@ function HomePage({
           </div>
         </section>
 
-        <section className="customers-section">
-          <div className="container">
-            <SectionTitleBanner
-              eyebrow="OUR PARTNERS"
-              title="Our Customers"
-              description="One route per company, from Pune to its headquarters."
-            />
-            <div className="customer-map-panel">
-              <div className="customer-map-heading">
-                <div>
-                  <span className="customer-map-eyebrow">CUSTOMER HEADQUARTERS</span>
-                  <strong>India</strong>
-                </div>
-              </div>
-              <div className="customer-map-layout">
-                <div className="customer-map-visual">
-                  <CustomerFootprintMap />
-                  <div className="customer-map-key">
-                    <span><i className="customer-map-key-origin" /> Aadesh Engineering</span>
-                    <span><i className="customer-map-key-customer" /> Customer headquarters</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="customer-logo-wall" aria-label="Customer trust and brand partners">
-              <div className="customer-logo-track">
-                <div className="customer-logo-set">
-                  {customerLogos.map((logo) => (
-                    <div key={logo.name} className="customer-logo">
-                      <img src={imagePath(logo.image)} alt={`${logo.name} logo`} loading="lazy" />
-                    </div>
-                  ))}
-                </div>
-                <div className="customer-logo-set" aria-hidden="true">
-                  {customerLogos.map((logo) => (
-                    <div key={`loop-${logo.name}`} className="customer-logo">
-                      <img src={imagePath(logo.image)} alt="" loading="lazy" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="quality-section" id="quality">
-          <div className="container">
-            <SectionTitleBanner
-              eyebrow="QUALITY"
-              title="Quality & ISO Certification"
-              description="ISO 9001:2015 certified. IATF 16949 certification is in process."
-              tone="dark"
-            />
-          </div>
-          <div className="container quality-grid">
-            <div className="quality-certificate-panel">
-              <div className="quality-certificate-heading">
-                <span>CERTIFIED QUALITY SYSTEM</span>
-                <strong>ISO 9001:2015</strong>
-              </div>
-              <div className="quality-certificate-preview">
-                <img
-                  src={imagePath('iso-certificate-preview.png')}
-                  alt="Aadesh Engineering ISO 9001:2015 certificate"
-                  loading="lazy"
-                />
-                <button
-                  className="quality-certificate-open"
-                  type="button"
-                  aria-label="Open the certificate in a larger view"
-                  onClick={() => setShowCertificate(true)}
-                />
-              </div>
-            </div>
-            <div className="quality-visual">
-              <div className="quality-tools-heading">
-                <h3>Inspection Equipment</h3>
-                <p>In-house tools for checking parts against customer drawings.</p>
-              </div>
-              <div className="quality-facility-grid">
-                {inspectionFacilities.map((facility) => (
-                  <figure className="quality-facility" key={facility.name}>
-                    <div className="quality-facility-photo">
-                      <img src={imagePath(facility.image)} alt={facility.name} loading="lazy" />
-                    </div>
-                    <figcaption>
-                      <strong>{facility.name}</strong>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="section products-section" id="components">
           <div
             className="container products-carousel-layout"
@@ -911,6 +812,101 @@ function HomePage({
               >
                 <ArrowRight size={17} />
               </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="customers-section">
+          <div className="container">
+            <SectionTitleBanner
+              eyebrow="OUR PARTNERS"
+              title="Our Customers"
+              description="One route per company, from Pune to its headquarters."
+              tone="dark"
+            />
+            <div className="customer-map-panel">
+              <div className="customer-map-heading">
+                <div>
+                  <span className="customer-map-eyebrow">CUSTOMER HEADQUARTERS</span>
+                  <strong>India</strong>
+                </div>
+              </div>
+              <div className="customer-map-layout">
+                <div className="customer-map-visual">
+                  <CustomerFootprintMap />
+                  <div className="customer-map-key">
+                    <span><i className="customer-map-key-origin" /> Aadesh Engineering</span>
+                    <span><i className="customer-map-key-customer" /> Customer headquarters</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="customer-logo-wall" aria-label="Customer trust and brand partners">
+              <div className="customer-logo-track">
+                <div className="customer-logo-set">
+                  {customerLogos.map((logo) => (
+                    <div key={logo.name} className="customer-logo">
+                      <img src={imagePath(logo.image)} alt={`${logo.name} logo`} loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+                <div className="customer-logo-set" aria-hidden="true">
+                  {customerLogos.map((logo) => (
+                    <div key={`loop-${logo.name}`} className="customer-logo">
+                      <img src={imagePath(logo.image)} alt="" loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="quality-section" id="quality">
+          <div className="container">
+            <SectionTitleBanner
+              eyebrow="QUALITY"
+              title="Quality & ISO Certification"
+              description="ISO 9001:2015 certified. IATF 16949 certification is in process."
+            />
+          </div>
+          <div className="container quality-grid">
+            <div className="quality-certificate-panel">
+              <div className="quality-certificate-heading">
+                <span>CERTIFIED QUALITY SYSTEM</span>
+                <strong>ISO 9001:2015</strong>
+              </div>
+              <div className="quality-certificate-preview">
+                <img
+                  src={imagePath('iso-certificate-preview.png')}
+                  alt="Aadesh Engineering ISO 9001:2015 certificate"
+                  loading="lazy"
+                />
+                <button
+                  className="quality-certificate-open"
+                  type="button"
+                  aria-label="Open the certificate in a larger view"
+                  onClick={() => setShowCertificate(true)}
+                />
+              </div>
+            </div>
+            <div className="quality-visual">
+              <div className="quality-tools-heading">
+                <h3>Inspection Equipment</h3>
+              </div>
+              <div className="quality-facility-grid">
+                {inspectionFacilities.map((facility) => (
+                  <figure className="quality-facility" key={facility.name}>
+                    <div className="quality-facility-photo">
+                      <img src={imagePath(facility.image)} alt={facility.name} loading="lazy" />
+                    </div>
+                    <figcaption>
+                      <strong>{facility.name}</strong>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="quality-tools-description">In-house tools for checking parts against customer drawings.</p>
             </div>
           </div>
         </section>
@@ -1014,7 +1010,7 @@ function HomePage({
               </div>
             </div>
             <div className="enquiry-panel">
-              <div className="form-heading"><span>01 / YOUR ENQUIRY</span><h3>Tell us about your part.</h3><p>We’ll prepare your details in WhatsApp. This website does not save them.</p></div>
+              <div className="form-heading"><h3>Tell us about your part.</h3><p>We’ll prepare your details in WhatsApp. This website does not save them.</p></div>
               <form onSubmit={sendEnquiry}>
                 <label htmlFor="name">Your name</label>
                 <input id="name" name="name" type="text" autoComplete="name" placeholder="e.g. Rahul Sharma" required />
@@ -1038,14 +1034,15 @@ function HomePage({
               <div className="director-photo-frame">
                 <img
                   src={imagePath('managing-director-mahesh-jondhale.png')}
-                  alt="Mr. Mahesh Jondhale, Managing Director (Marketing)"
+                  alt="Mr. Mahesh Jondhale, Managing Director"
                   loading="lazy"
                 />
               </div>
               <div className="director-copy">
                 <div className="eyebrow"><span className="eyebrow-line" /> DIRECT CONTACT</div>
                 <h2 id="director-name">Mr. Mahesh Jondhale</h2>
-                <p className="director-role">Managing Director (Marketing)</p>
+                <p className="director-role">Managing Director 
+                </p>
                 <p>Leads Aadesh Engineering, a Pune manufacturer of precision-machined auto components from the Talawade plant. Reach him directly for quotes and enquiries.</p>
                 <a className="button button-accent" href={`tel:${company.phoneLink}`}>
                   Call {company.phoneLink.slice(3)} <ArrowUpRight size={15} />
