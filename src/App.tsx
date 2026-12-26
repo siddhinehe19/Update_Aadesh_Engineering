@@ -22,92 +22,92 @@ type Product = {
 
 const products: Product[] = [
   {
-    name: 'Gear Shaft',
-    category: 'Shafts & Pins',
+    name: 'SHAFT',
+    category: '',
     image: 'splined-shaft.jpg',
     description: 'Machined shaft with gear teeth and stepped profiles.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Stepped Pin',
-    category: 'Shafts & Pins',
+    name: 'ROLLER',
+    category: '',
     image: 'precision-pin.jpg',
     description: 'Precision turned pin with stepped shoulders.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Flanged Bush',
-    category: 'Bushes & Spacers',
+    name: 'NUT',
+    category: '',
     image: 'flanged-sleeve.jpg',
     description: 'Flanged cylindrical bush with an internal bore.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Stepped Component',
-    category: 'Shafts & Pins',
+    name: 'SHAFT',
+    category: '',
     image: 'stepped-shaft.jpg',
     description: 'Machined component with stepped cylindrical profiles.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Flanged Threaded Part',
-    category: 'Bushes & Spacers',
+    name: 'SPACER',
+    category: '',
     image: 'threaded-bush.jpg',
     description: 'Flanged part with threaded sections.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Multi-Hole Disc',
-    category: 'Machined Parts',
+    name: 'GEAR',
+    category: '',
     image: 'machined-pulley.jpg',
     description: 'Circular machined disc with multiple openings.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Cylindrical Bush',
-    category: 'Bushes & Spacers',
+    name: 'NUT',
+    category: '',
     image: 'shoulder-spacer.jpg',
     description: 'Machined cylindrical bush with an internal recess.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Tapered Sleeve',
-    category: 'Bushes & Spacers',
+    name: 'NUT',
+    category: '',
     image: 'turned-spacer.jpg',
     description: 'Tapered machined sleeve.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Shouldered Shaft',
-    category: 'Shafts & Pins',
+    name: 'SHAFT',
+    category: '',
     image: 'short-pin.jpg',
     description: 'Shouldered shaft with threaded and stepped sections.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Recessed Sleeve',
-    category: 'Bushes & Spacers',
+    name: 'NUT',
+    category: '',
     image: 'turned-bush.jpg',
     description: 'Sleeve component with a stepped recessed bore.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Flanged Sleeved Shaft',
-    category: 'Shafts & Pins',
+    name: 'SPACER',
+    category: '',
     image: 'long-stepped-shaft.jpg',
     description: 'Sleeved shaft with a flanged end and stepped profile.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Machined Spindle',
-    category: 'Shafts & Pins',
+    name: 'GEAR',
+    category: '',
     image: 'flanged-spindle.jpg',
     description: 'Machined spindle with broad and narrow cylindrical sections.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
   },
   {
-    name: 'Flanged Shaft',
-    category: 'Shafts & Pins',
+    name: 'GEAR',
+    category: '',
     image: 'flanged-pin.jpg',
     description: 'Flanged shaft with a stepped turned profile.',
     detail: 'Dimensions, material and finish are confirmed from your drawing or sample.',
@@ -795,7 +795,7 @@ function HomePage({
                         <span className="product-view">VIEW PART <ArrowUpRight size={13} /></span>
                       </button>
                       <div className="product-info">
-                        <div><span className="product-category">{product.category}</span><h3>{product.name}</h3></div>
+                        <div><h3>{product.name}</h3></div>
                         <button type="button" className="product-arrow" onClick={() => setSelectedProduct(product)} aria-label={`View ${product.name}`}><ArrowUpRight /></button>
                       </div>
                     </article>
@@ -1087,7 +1087,6 @@ function HomePage({
             <button className="modal-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Close part details">×</button>
             <div className="modal-image"><ProductImage product={selectedProduct} /></div>
             <div className="modal-copy">
-              <span className="product-category">{selectedProduct.category} · MADE TO ORDER</span>
               <h2 id="modal-title">{selectedProduct.name}</h2>
               <p>{selectedProduct.description}</p>
               <p>{selectedProduct.detail}</p>
